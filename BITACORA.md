@@ -40,3 +40,14 @@ de la carpeta Utilidades.
 Cómo lo resolví: Eliminé el archivo duplicado en Utilidades y mantuve únicamente la declaración
 en Datos/Modelos/ComprobanteCobro.cs con sus respectivos atributos [property: Columna].
 Commit: "Implementar Utilidades con Reflection, StringBuilder es-DO y métodos de extensión"
+
+## 2026-12-10
+1h
+Hice: Implementé la capa Servicios con la excepción personalizada ReglaCarWashException y la clase principal
+GestorCarWash (reglas de negocio, expresiones switch con patrones, evento propio EstadoTurnoCambiado, filtros con
+delegados Func<Turno, bool> y exportación asíncrona con progreso y cancelación).
+Problema: Necesitaba controlar el flujo estricto de estados de cada turno y evitar que un lavador recibiera más de dos
+vehículos activos simultáneamente sin bloquear la interfaz al consultar SQL Server.
+Cómo lo resolví: Implementé validaciones de dominio lanzando ReglaCarWashException antes de persistir en SQL Server
+y sincronizar los repositorios en memoria de forma asíncrona.
+Commit: "Implementar capa Servicios con reglas de negocio, eventos, excepciones y async"
