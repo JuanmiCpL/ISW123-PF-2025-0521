@@ -51,3 +51,14 @@ vehículos activos simultáneamente sin bloquear la interfaz al consultar SQL Se
 Cómo lo resolví: Implementé validaciones de dominio lanzando ReglaCarWashException antes de persistir en SQL Server
 y sincronizar los repositorios en memoria de forma asíncrona.
 Commit: "Implementar capa Servicios con reglas de negocio, eventos, excepciones y async"
+
+## 2026-12-10
+3h
+Hice: Diseñé y enlacé la interfaz gráfica principal en Windows Forms (CarWash.cs), conectando los controles de registro,
+búsqueda dinámica con lambdas, flujo de estados, cobros con reporte por Reflection, dos suscriptores al evento
+EstadoTurnoCambiado y exportación asíncrona con barra de progreso y cancelación.
+Problema: Al ejecutar la aplicación surgió la excepción "Microsoft.Data.SqlClient is not supported on this platform" debido
+a que la compilación en Any CPU no copiaba las librerías nativas de Windows para SQL Server.
+Cómo lo resolví: Configuré PlatformTarget en x64 y RuntimeIdentifier en win-x64 dentro de CarWashApp.csproj y recompilé la
+solución completa.
+Commit: "Implementar interfaz Windows Forms y configurar plataforma x64 para SQL Server"
